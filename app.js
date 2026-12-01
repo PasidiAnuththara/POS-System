@@ -62,3 +62,7 @@ function updateOrders(){
     const totalQty = currentOrder.reduce((sum, item) => sum + item.qty, 0);
     badge.innerText = totalQty;
 }
+
+function renderOrderTable(){
+    
+}
