@@ -7,6 +7,7 @@ function btnLogin(){
 
     if(username === "admin" && password === "admin00"){
         window.location.assign("homepage.html");
+    }else{
+        alert("Invalid Username or Password");
     }
-    
 }
