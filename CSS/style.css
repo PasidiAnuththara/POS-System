@@ -5,85 +5,139 @@
     font-family: Arial, sans-serif;
 }
 
-body {
-    background-color: #e9ebed;
+body {    background-color: #f4f7fc;
     color: #1e293b;
 }
 
-.login-container {
-    width: 100%;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    width: 95%;
+    min-height: 650px;
+    margin: 30px auto;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+
+/* Sidebar */
+.sidebar {
+    width: 180px;
+    background-color: white;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    padding: 20px 10px;
+    color: #222;
+}
+
+.sidebar h4 {
+    background-color: #315d91;
+    color: white;
+    padding: 12px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 13px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.sidebar li:hover {
+    background-color: #eee;
+    color: #ff6534;
+}
+
+.main-content {
+    flex: 1;
+    padding: 15px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.header input {
+    flex: 1;
+    min-width: 50px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.header button {
+    padding: 9px;
+    border: 1px solid #ddd;
+    background-color: white;
+    cursor: pointer;
+}
+
+.header .back-btn {
+    margin-left: auto;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.food-card {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+    background-color: white;
+}
+
+.food-card:hover {
+    border: 1px solid #ff6534;
+}
+
+.food-image {
+    height: 65px;
+    background-color: #f2e9dc;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    font-size: 35px;
+    border-radius: 5px;
 }
 
-.login-box {
-    background-color: #0c1120;
-    width: 400px;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.15);
+.food-card h5 {
+    font-size: 11px;
+    margin-top: 6px;
 }
 
-.login-box h1 {
-    color: #1e3a8a;
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 10px;
+.food-card p {
+    font-size: 10px;
+    margin-top: 5px;
+    color: #555;
 }
 
-.login-box > p {
-    color: #64748b;
-    text-align: center;
-    margin-bottom: 30px;
-}
 
-.input-group {
-    margin-bottom: 20px;
-}
 
-.input-group label {
-    display: block;
-    color: #1e3a8a;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
 
-.input-group input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #bfdbfe;
-    border-radius: 10px;
-    outline: none;
-    font-size: 15px;
-    transition: 0.3s;
-}
-
-.input-group input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
-}
-
-.input-group input::placeholder {
-    color: #94a3b8;
-}
-
-.btn-login {
-    width: 100%;
-    padding: 14px;
-    background-color: #12254e;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-login:hover {
-    background-color: #1e40af;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
-}

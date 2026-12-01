@@ -9,7 +9,7 @@ function btnLogin(){
         window.location.assign("homepage.html");
     }else{
         alert("Invalid Username or Password");
-        username = null;
-        password = null;
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
     }
 }
