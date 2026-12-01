@@ -54,3 +54,8 @@ function addBurgerToOrder(name,price) {
 
     alert(`${name}added to order!`);
 }
+
+function updateOrders(){
+    const badge = document.getElementById("order-badge");
+    if(!badge) return;
+}
