@@ -70,4 +70,10 @@ function renderOrderTable(){
 
     tbody.innerHTML = "";
     let newTotal = 0;
+
+    if (currentOrder.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No burgers added yet. Click a burger in Menu.</td></tr>`;
+        totalEl.innerText = "0.00";
+        return;
+    }
 }
