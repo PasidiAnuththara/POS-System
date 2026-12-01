@@ -7,7 +7,6 @@ function btnLogin(){
 
     if(username === "admin" && password === "admin00"){
         console.log("Hi");
-        
     }
     
 }
