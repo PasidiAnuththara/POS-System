@@ -79,5 +79,6 @@ function renderOrderTable(){
 
     currentOrder.forEach(item,index)=> {
         const subtotal = item.price * item.qty;
+        newTotal +=subtotal; 
     }
 }
