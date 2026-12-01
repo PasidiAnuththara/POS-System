@@ -6,7 +6,7 @@ function btnLogin(){
     console.log(password);
 
     if(username === "admin" && password === "admin00"){
-        console.log("Hi");
+        window.location.assign("homepage.html");
     }
     
 }
