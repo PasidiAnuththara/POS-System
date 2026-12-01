@@ -64,5 +64,10 @@ function updateOrders(){
 }
 
 function renderOrderTable(){
-    
+    const tbody = document.getElementById("orders-tbody");
+    const totalEl = document.getElementById("order-total");
+    if (!tbody || !totalEl) return;
+
+    tbody.innerHTML = "";
+    let newTotal = 0;
 }
