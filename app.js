@@ -13,3 +13,44 @@ function btnLogin(){
         document.getElementById("password").value = "";
     }
 }
+
+let currentOrder = [];
+
+function switchTab(){
+    const Menuview = document.getElementById("nav-menu");
+    const Orderview = document.getElementById("nav-orders");
+    // const Reportview = document.getElementById("nav-reports");
+    // const Settingsview = document.getElementById("nav-settings");
+
+    if(!Menuview || !Orderview) return;
+
+    if(tab === "menu") {
+        Menuview.style.display = "block";
+        Orderview.style.display = "none";
+
+        if (navMenu) navMenu.classList.add("active-nav");
+        if (navOrders) navOrders.classList.remove("active-nav");
+    }else if(tab ==="orders") {
+        Menuview.style.display = "none";
+        Orderview.style.display = "block";
+
+        if (navMenu) navMenu.classList.remove("active-nav");
+        if (navOrders) navOrders.classList.add("active-nav");
+
+        renderOrderTable();
+    }
+}
+
+function addBurgerToOrder(name,price) {
+    const found = currentOrder.find(item => item.name === name && item.price === price);
+
+    if(found) {
+        found.qty += 1;
+    }else {
+        currentOrder.push({name,price,qty:1});
+    }
+
+    updateBadge();
+
+    alert(`${name}added to order!`);
+}
