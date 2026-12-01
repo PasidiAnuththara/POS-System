@@ -58,4 +58,7 @@ function addBurgerToOrder(name,price) {
 function updateOrders(){
     const badge = document.getElementById("order-badge");
     if(!badge) return;
+
+    const totalQty = currentOrder.reduce((sum, item) => sum + item.qty, 0);
+    badge.innerText = totalQty;
 }
