@@ -76,4 +76,8 @@ function renderOrderTable(){
         totalEl.innerText = "0.00";
         return;
     }
+
+    currentOrder.forEach(item,index)=> {
+        const subtotal = item.price * item.qty;
+    }
 }
