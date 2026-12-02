@@ -16,7 +16,7 @@ function btnLogin(){
 
 let currentOrder = [];
 
-function switchTab(){
+function switchTab(tab){
     const Menuview = document.getElementById("nav-menu");
     const Orderview = document.getElementById("nav-orders");
     // const Reportview = document.getElementById("nav-reports");
