@@ -77,8 +77,24 @@ function renderOrderTable(){
         return;
     }
 
-    currentOrder.forEach((item, index) => {
+    currentOrder.forEach((item,index) => {
         const subtotal = item.price * item.qty;
         newTotal += subtotal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${item.name}</td>
+            <td>${item.price.toFixed(2)}</td>
+            <td>
+                <!-- Quantity අඩු (-1) සහ වැඩි (+1) කරන buttons -->
+                <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+            </td>
+            <td>${subtotal.toFixed(2)}</td>
+            <td><button class="remove-btn" onclick="deleteOrderItem(${index})">Remove</button></td>
+        `;
+        tbody.appendChild(tr);
     });
+    totalEl.innerText = newTotal.toFixed(2);
 }
