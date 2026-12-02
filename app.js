@@ -17,8 +17,8 @@ function btnLogin(){
 let currentOrder = [];
 
 function switchTab(tab){
-    const Menuview = document.getElementById("nav-menu");
-    const Orderview = document.getElementById("nav-orders");
+    const Menuview = document.getElementById("menu-view");
+    const Orderview = document.getElementById("orders-view");
     const MenuForm = document.getElementById("nav-menu");
     const OrdersTable = document.getElementById("nav-orders");
 
@@ -28,14 +28,14 @@ function switchTab(tab){
         Menuview.style.display = "block";
         Orderview.style.display = "none";
 
-        if (navMenu) navMenu.classList.add("active-nav");
-        if (navOrders) navOrders.classList.remove("active-nav");
+        if (MenuForm) MenuForm.classList.add("active-nav");
+        if (OrdersTable) OrdersTable.classList.remove("active-nav");
     }else if(tab ==="orders") {
         Menuview.style.display = "none";
         Orderview.style.display = "block";
 
-        if (navMenu) navMenu.classList.remove("active-nav");
-        if (navOrders) navOrders.classList.add("active-nav");
+        if (MenuForm) MenuForm.classList.remove("active-nav");
+        if (OrdersTable) OrdersTable.classList.add("active-nav");
 
         renderOrderTable();
     }
