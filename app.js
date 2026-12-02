@@ -19,8 +19,8 @@ let currentOrder = [];
 function switchTab(tab){
     const Menuview = document.getElementById("nav-menu");
     const Orderview = document.getElementById("nav-orders");
-    const navMenu = document.getElementById("nav-menu");
-    const navOrders = document.getElementById("nav-orders");
+    const MenuForm = document.getElementById("nav-menu");
+    const OrdersTable = document.getElementById("nav-orders");
 
     if(!Menuview || !Orderview) return;
 
