@@ -98,3 +98,29 @@ function renderOrderTable(){
     });
     totalEl.innerText = newTotal.toFixed(2);
 }
+
+function updateQty(index,delta) {
+    currentOrder[index].qty += delta;
+
+    if(currentOrder[index].qty <= 0 ) {
+        currentOrder.splice(index, 1);
+    }
+
+    updateBadge();
+    renderOrderTable();
+}
+
+function submitOrder() {
+    if(currentOrder.length === 0) {
+        alert("Please select at least one burger first!");
+        return;
+    }
+
+    const total = currentOrder.reduce((sum, item) => sum + item.price * item.qty, 0);
+    alert(`Order placed successfully! Total: Rs. ${total.toFixed(2)}`);
+
+    currentOrder = [];
+    updateBadge();
+    renderOrderTable();
+    switchTab("menu");
+}
