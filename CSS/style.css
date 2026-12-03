@@ -306,6 +306,14 @@ body {
     align-items: center;
 }
 
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+}
+
 
 
 
