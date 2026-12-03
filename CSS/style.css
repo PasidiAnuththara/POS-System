@@ -249,6 +249,14 @@ body {
     margin-bottom: 20px;
 }
 
+.orders-table th,
+.orders-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
 
 
 
