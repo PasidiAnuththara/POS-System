@@ -86,7 +86,6 @@ function renderOrderTable(){
             <td>${item.name}</td>
             <td>${item.price.toFixed(2)}</td>
             <td>
-                <!-- Quantity අඩු (-1) සහ වැඩි (+1) කරන buttons -->
                 <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
                 <span>${item.qty}</span>
                 <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
