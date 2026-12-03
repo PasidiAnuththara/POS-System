@@ -119,7 +119,7 @@ function submitOrder() {
     // alert(`Order placed successfully! Total: Rs. ${total.toFixed(2)}`);
 
     document.getElementById("modal-total").innerText = total.toFixed(2);
-    document.getElementById("thankyou-model").style.display = "flex";
+    document.getElementById("thankyou-modal").style.display = "flex";
 
     currentOrder = [];
     updateBadge();
