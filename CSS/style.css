@@ -237,9 +237,11 @@ body {
 }
 
 .order-summary {
-    padding: 15px;
-    color: #94a3b8;
-    border-radius: 8px;
+    padding-top: 15px;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    border-top: 2px;
 }
 
 .orders-table {
@@ -255,6 +257,33 @@ body {
     text-align: left;
     border-bottom: 1px solid #e5e7eb;
     font-size: 14px;
+}
+
+.btn-confirm {
+    padding: 11px 24px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-confirm:hover {
+    background-color: #1e40af;
+}
+
+.remove-btn {
+    padding: 6px 12px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 
