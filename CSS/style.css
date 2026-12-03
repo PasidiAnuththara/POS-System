@@ -242,6 +242,13 @@ body {
     border-radius: 8px;
 }
 
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
 
 
 
