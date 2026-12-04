@@ -116,7 +116,7 @@ function submitOrder() {
     }
 
     const total = currentOrder.reduce((sum, item) => sum + item.price * item.qty, 0);
-    // alert(`Order placed successfully! Total: Rs. ${total.toFixed(2)}`);
+    
 
     document.getElementById("modal-total").innerText = total.toFixed(2);
     document.getElementById("thankyou-modal").style.display = "flex";
@@ -127,6 +127,6 @@ function submitOrder() {
 }
 
 function closeThankYouModal() {
-    document.getElementById("thankyou-model").style.display = "none";
+    document.getElementById("thankyou-modal").style.display = "none";
     switchTab("menu");
 }
