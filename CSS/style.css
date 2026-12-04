@@ -328,3 +328,22 @@ body {
     border-radius: 6px;
     cursor: pointer;
 }
+
+.products-grid,
+.fries-grid,
+.drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card img,
+.product-card img,
+.fries-grid img,
+.drinks-grid img {
+  width: 100%;
+  height: 120px;        
+  object-fit: cover; 
+  border-radius: 6px;
+  display: block;
+}
