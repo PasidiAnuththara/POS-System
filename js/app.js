@@ -33,21 +33,28 @@ function switchTab(tab){
 
     Menuview.style.display = "none";
     Orderview.style.display = "none"
+    if (Reportsview) Reportsview.style.display = "none";
+    if (Settingview) Settingview.style.display = "none";
 
-    if(tab === "menu") {
+    if (MenuForm) MenuForm.classList.remove("active-nav");
+    if (OrdersTable) OrdersTable.classList.remove("active-nav");
+    if (NavReports) NavReports.classList.remove("active-nav");
+    if (NavSettings) NavSettings.classList.remove("active-nav");
+
+    if (tab === "menu") {
         Menuview.style.display = "block";
-        Orderview.style.display = "none";
-
         if (MenuForm) MenuForm.classList.add("active-nav");
-        if (OrdersTable) OrdersTable.classList.remove("active-nav");
-    }else if(tab ==="orders") {
-        Menuview.style.display = "none";
+    } else if (tab === "orders") {
         Orderview.style.display = "block";
-
-        if (MenuForm) MenuForm.classList.remove("active-nav");
         if (OrdersTable) OrdersTable.classList.add("active-nav");
-
         renderOrderTable();
+    } else if (tab === "reports") {
+        if (Reportsview) Reportsview.style.display = "block";
+        if (NavReports) NavReports.classList.add("active-nav");
+        updateReports();
+    } else if (tab === "settings") {
+        if (Settingview) Settingview.style.display = "block";
+        if (NavSettings) NavSettings.classList.add("active-nav");
     }
 }
 
@@ -154,6 +161,9 @@ function submitOrder() {
     
 
     document.getElementById("modal-total").innerText = total.toFixed(2);
+    reportCount = reportCount + 1;
+    reportTotal = reportTotal + total;
+    updateReports();
     document.getElementById("thankyou-modal").style.display = "flex";
 
     currentOrder = [];
@@ -173,3 +183,41 @@ function closeThankYouModal() {
     document.getElementById("thankyou-modal").style.display = "none";
     switchTab("menu");
 }
+
+function updateReports() {
+    const count = document.getElementById("report-order-count");
+    const total = document.getElementById("report-order-total");
+
+    if(count)count.innerText=reportCount;
+    if(total)total.innerText=reportTotal.toFixed(2);
+}
+
+function settings() {
+    const shopInput = document.getElementById("shop-name");
+    const currencySelect = document.getElementById("currency-select");
+    const languageSelect = document.getElementById("language-select");
+
+    if (shopInput) {
+        shopInput.addEventListener("input", function () {
+            const brandTitle = document.querySelector(".sidebar h2");
+            if (brandTitle) {
+                brandTitle.innerText = "🍔 " + (shopInput.value || "BurgerBox");
+            }
+        });
+    }
+
+    if (currencySelect) {
+        currencySelect.addEventListener("change", function () {
+            console.log("Currency changed to:", currencySelect.value);
+        });
+    }
+
+    if (languageSelect) {
+        languageSelect.addEventListener("change", function () {
+            console.log("Language changed to:", languageSelect.value);
+        });
+    }
+
+    settings();
+}
+
