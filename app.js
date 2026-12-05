@@ -86,7 +86,10 @@ function renderOrderTable(){
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-            <td>${item.name}</td>
+            <td>
+                <div>${item.name}</div>
+                ${noteText}
+            </td>
             <td>${item.price.toFixed(2)}</td>
             <td>
                 <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
@@ -94,11 +97,20 @@ function renderOrderTable(){
                 <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
             </td>
             <td>${subtotal.toFixed(2)}</td>
-            <td><button class="remove-btn" onclick="deleteOrderItem(${index})">Remove</button></td>
+            <td>
+                <button class="remove-btn" onclick="deleteOrderItem(${index})">Remove</button></td>
+                <button class="note-btn" onclick="editNote" (${index})">Note</button>
+            </td>
         `;
         tbody.appendChild(tr);
     });
     totalEl.innerText = newTotal.toFixed(2);
+}
+
+function deleteOrderItem(index) {
+    currentOrder.splice(index,1);
+    updateBadge();
+    renderOrderTable();
 }
 
 function editNote(index) {
@@ -139,7 +151,7 @@ function submitOrder() {
     renderOrderTable();
 }
 
-const addMoreBtn = document.getElementById("add-more items-btn");
+const addMoreBtn = document.getElementById("add-more-items-btn");
 
 if(addMoreBtn) {
     addMoreBtn.addEventListener("click",()=>{
