@@ -92,14 +92,14 @@ function renderOrderTable(){
             </td>
             <td>${item.price.toFixed(2)}</td>
             <td>
-                <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                <button type="button" class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
                 <span>${item.qty}</span>
-                <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                <button type="button" class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
             </td>
             <td>${subtotal.toFixed(2)}</td>
             <td>
-                <button class="remove-btn" onclick="deleteOrderItem(${index})">Remove</button></td>
-                <button class="note-btn" onclick="editNote" (${index})">Note</button>
+                <button type="button" class="remove-btn" onclick="deleteOrderItem(${index})">Remove</button>
+                <button type="button" class="note-btn" onclick="editNote(${index})">Note</button>
             </td>
         `;
         tbody.appendChild(tr);
