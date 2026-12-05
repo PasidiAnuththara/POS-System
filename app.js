@@ -104,6 +104,11 @@ function renderOrderTable(){
 function editNote(index) {
     const currentNote= currentOrder[index].note || "";
     const updateNote=prompt(`Enter note for ${currentOrder[index].name}:`, currentNote);
+
+    if(updateNote!==null) {
+        currentOrder[index].note=updateNote.trim();
+        renderOrderTable();
+    }
 }
 
 function updateQty(index,delta) {
@@ -138,8 +143,7 @@ const addMoreBtn = document.getElementById("add-more items-btn");
 
 if(addMoreBtn) {
     addMoreBtn.addEventListener("click",()=>{
-        document.getElementById("orders-view").style.display="none";
-        document.getElementById("menu-view").style.display="block";
+        switchTab("menu");
     });
 }
 
