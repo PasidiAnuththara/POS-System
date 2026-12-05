@@ -126,6 +126,15 @@ function submitOrder() {
     renderOrderTable();
 }
 
+const addMoreBtn = document.getElementById("add-more items-btn");
+
+if(addMoreBtn) {
+    addMoreBtn.addEventListener("click",()=>{
+        document.getElementById("orders-view").style.display="none";
+        document.getElementById("menu-view").style.display="block";
+    });
+}
+
 function closeThankYouModal() {
     document.getElementById("thankyou-modal").style.display = "none";
     switchTab("menu");
