@@ -18,7 +18,7 @@
         <!-- Sidebar -->
         <div class="sidebar">
             <div>
-                <h2>🍔 BurgerBox</h2>
+                <h2>🍔 Sub Way</h2>
 
                 <ul>
                     <li id="nav-menu" class="active-nav" onclick="switchTab('menu')">Menu</li>
@@ -306,12 +306,14 @@
 
             <div id="thankyou-modal" class="modal-overlay" style="display: none;">
                 <div class="modal-box">
-                    <div class="success-icon">✅</div>
-                    <h2>Thank You for Choosing Us!</h2>
-                    <p>Your order has been placed successfully.</p>
-                    <p class="modal-total-text">Total Paid: <strong>Rs. <span id="modal-total">0.00</span></strong>
-                    </p>
-                    <button class="btn-done" onclick="closeThankYouModal()">Back to Menu</button>
+                    <div class="success-icon">🎉</div>
+                    <h2>Order Confirmed!</h2>
+                    <p id="order-info">Thank you for choosing us! Your order has been sent to the kitchen..</p>
+                    <p class="modal-total-text">Total Paid: <strong>Rs. <span id="modal-total">0.00</span></strong></p>
+
+
+                    <button type="button" class="btn-done" onclick="ReportForm()">View Reports</button>
+                    <button type="button" class="btn-add-more" onclick="CloseThankYouModal()">New Order</button>
 
                 </div>
             </div>

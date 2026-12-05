@@ -167,6 +167,11 @@ function submitOrder() {
     totalOrderCount = totalOrderCount + 1;
     totalOrderAmount = totalOrderAmount + Number(total);
     updateReports();
+
+    const info = document.getElementById("modal-order-info");
+    if (info) {
+        info.innerText = "Order #" + totalOrderCount + " placed! Thank you for choosing us.";
+    }
     document.getElementById("thankyou-modal").style.display = "flex";
 
     currentOrder = [];
@@ -224,3 +229,8 @@ function settings() {
     settings();
 }
 
+function ReportForm() {
+
+}
+
+function 
