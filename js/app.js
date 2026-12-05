@@ -1,6 +1,8 @@
 let currentOrder = [];
 let reportCount = 0;
 let reportTotal = 0;
+let totalOrderCount = 0;
+let totalOrderAmount = 0;
 
 function btnLogin(){
     let username = document.getElementById("username").value;
@@ -56,6 +58,7 @@ function switchTab(tab){
         if (Settingview) Settingview.style.display = "block";
         if (NavSettings) NavSettings.classList.add("active-nav");
     }
+    updateReports();
 }
 
 function addBurgerToOrder(name,price) {
@@ -161,8 +164,8 @@ function submitOrder() {
     
 
     document.getElementById("modal-total").innerText = total.toFixed(2);
-    reportCount = Number(reportCount) + 1;
-    reportTotal = Number(reportTotal) + Number(total);
+    totalOrderCount = totalOrderCount + 1;
+    totalOrderAmount = totalOrderAmount + Number(total);
     updateReports();
     document.getElementById("thankyou-modal").style.display = "flex";
 
@@ -188,8 +191,8 @@ function updateReports() {
     const count = document.getElementById("report-order-count");
     const total = document.getElementById("report-order-total");
 
-    if(count)count.innerText=Number(reportCount);
-    if(total)total.innerText=Number(reportTotal).toFixed(2);
+    if(count)count.innerText=totalOrderCount;
+    if(total)total.innerText=totalOrderAmount.toFixed(2);
 }
 
 function settings() {
