@@ -101,6 +101,11 @@ function renderOrderTable(){
     totalEl.innerText = newTotal.toFixed(2);
 }
 
+function editNote(index) {
+    const currentNote= currentOrder[index].note || "";
+    const updateNote=prompt(`Enter note for ${currentOrder[index].name}:`, currentNote);
+}
+
 function updateQty(index,delta) {
     currentOrder[index].qty += delta;
 
