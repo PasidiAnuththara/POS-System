@@ -47,11 +47,10 @@ function addBurgerToOrder(name,price) {
     if(found) {
         found.qty += 1;
     }else {
-        currentOrder.push({name,price,qty:1});
+        currentOrder.push({name,price,qty:1,note:""});
     }
 
     updateBadge();
-
     alert(`${name}added to order!`);
 }
 
@@ -80,6 +79,10 @@ function renderOrderTable(){
     currentOrder.forEach((item,index) => {
         const subtotal = item.price * item.qty;
         newTotal += subtotal;
+
+        const noteText=item.note
+            ? `<div style="font-size: 12px; color: #555; margin-top: 3px;">Note: ${item.note}</div>`
+            : "";
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
