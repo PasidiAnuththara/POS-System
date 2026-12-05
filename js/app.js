@@ -31,6 +31,9 @@ function switchTab(tab){
 
     if(!Menuview || !Orderview) return;
 
+    Menuview.style.display = "none";
+    Orderview.style.display = "none"
+
     if(tab === "menu") {
         Menuview.style.display = "block";
         Orderview.style.display = "none";
