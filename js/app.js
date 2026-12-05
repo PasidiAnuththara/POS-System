@@ -161,8 +161,8 @@ function submitOrder() {
     
 
     document.getElementById("modal-total").innerText = total.toFixed(2);
-    reportCount = reportCount + 1;
-    reportTotal = reportTotal + total;
+    reportCount = Number(reportCount) + 1;
+    reportTotal = Number(reportTotal) + Number(total);
     updateReports();
     document.getElementById("thankyou-modal").style.display = "flex";
 
