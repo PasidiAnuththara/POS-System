@@ -329,3 +329,17 @@ body {
     cursor: pointer;
 }
 
+.btn-add-more {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-add-more:hover {
+    background-color: #1d4ed8;
+}
