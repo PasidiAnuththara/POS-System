@@ -1,3 +1,7 @@
+let currentOrder = [];
+let reportCount = [];
+let reportTotal = [];
+
 function btnLogin(){
     let username = document.getElementById("username").value;
     let password = document.getElementById("password").value;
@@ -14,13 +18,16 @@ function btnLogin(){
     }
 }
 
-let currentOrder = [];
-
 function switchTab(tab){
     const Menuview = document.getElementById("menu-view");
     const Orderview = document.getElementById("orders-view");
+    const Reportsview = document.getElementById("reports-view");
+    const Settingview = document.getElementById("settings-view");
+
     const MenuForm = document.getElementById("nav-menu");
     const OrdersTable = document.getElementById("nav-orders");
+    const NavReports = document.getElementById("nav-reports");
+    const NavSettings = document.getElementById("nav-setings");
 
     if(!Menuview || !Orderview) return;
 
