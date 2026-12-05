@@ -230,7 +230,11 @@ function settings() {
 }
 
 function ReportForm() {
-
+    document.getElementById("thankyou-modal").style.display = "none";
+    switchTab("reports");
 }
 
-function 
+function CloseThankYouModal() {
+    document.getElementById("thankyou-modal").style.display = "none";
+    switchTab("menu");
+}
