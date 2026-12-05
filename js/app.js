@@ -1,26 +1,24 @@
-/*let currentOrder = [];
-let reportCount = 0;
-let reportTotal = 0;
+let currentOrder = [];
 let totalOrderCount = 0;
 let totalOrderAmount = 0;
 
-function btnLogin(){
+function btnLogin() {
     let username = document.getElementById("username").value;
     let password = document.getElementById("password").value;
 
     console.log(username);
     console.log(password);
 
-    if(username === "admin" && password === "admin00"){
+    if (username === "admin" && password === "admin00") {
         window.location.assign("homepage.html");
-    }else{
+    } else {
         alert("Invalid Username or Password");
         document.getElementById("username").value = "";
         document.getElementById("password").value = "";
     }
 }
 
-function switchTab(tab){
+function switchTab(tab) {
     const Menuview = document.getElementById("menu-view");
     const Orderview = document.getElementById("orders-view");
     const Reportsview = document.getElementById("reports-view");
@@ -31,10 +29,8 @@ function switchTab(tab){
     const NavReports = document.getElementById("nav-reports");
     const NavSettings = document.getElementById("nav-setings");
 
-    if(!Menuview || !Orderview) return;
-
-    Menuview.style.display = "none";
-    Orderview.style.display = "none"
+    if (Menuview) Menuview.style.display = "none";
+    if (Orderview) Orderview.style.display = "none";
     if (Reportsview) Reportsview.style.display = "none";
     if (Settingview) Settingview.style.display = "none";
 
@@ -44,10 +40,10 @@ function switchTab(tab){
     if (NavSettings) NavSettings.classList.remove("active-nav");
 
     if (tab === "menu") {
-        Menuview.style.display = "block";
+        if (Menuview) Menuview.style.display = "block";
         if (MenuForm) MenuForm.classList.add("active-nav");
     } else if (tab === "orders") {
-        Orderview.style.display = "block";
+        if (Orderview) Orderview.style.display = "block";
         if (OrdersTable) OrdersTable.classList.add("active-nav");
         renderOrderTable();
     } else if (tab === "reports") {
@@ -58,31 +54,40 @@ function switchTab(tab){
         if (Settingview) Settingview.style.display = "block";
         if (NavSettings) NavSettings.classList.add("active-nav");
     }
-    updateReports();
 }
 
-function addBurgerToOrder(name,price) {
-    const found = currentOrder.find(item => item.name === name && item.price === price);
+function addBurgerToOrder(name, price) {
+    let foundIndex = -1;
 
-    if(found) {
-        found.qty += 1;
-    }else {
-        currentOrder.push({name,price,qty:1,note:""});
+    for (let i = 0; i < currentOrder.length; i++) {
+        if (currentOrder[i].name === name && currentOrder[i].price === price) {
+            foundIndex = i;
+            break;
+        }
+    }
+
+    if (foundIndex !== -1) {
+        currentOrder[foundIndex].qty = currentOrder[foundIndex].qty + 1;
+    } else {
+        currentOrder.push({ name: name, price: price, qty: 1, note: "" });
     }
 
     updateBadge();
-    alert(`${name}added to order!`);
+    alert(name + "added to order!");
 }
 
-function updateBadge(){
+function updateBadge() {
     const badge = document.getElementById("order-badge");
-    if(!badge) return;
+    if (!badge) return;
 
-    const totalQty = currentOrder.reduce((sum, item) => sum + item.qty, 0);
+    let totalQty = 0;
+    for (let i = 0; i < currentOrder.length; i++) {
+        totalQty = totalQty + currentOrder[i].qty;
+    }
     badge.innerText = totalQty;
 }
 
-function renderOrderTable(){
+function renderOrderTable() {
     const tbody = document.getElementById("orders-tbody");
     const totalEl = document.getElementById("order-total");
     if (!tbody || !totalEl) return;
@@ -91,88 +96,100 @@ function renderOrderTable(){
     let newTotal = 0;
 
     if (currentOrder.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No burgers added yet. Click a burger in Menu.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No items added yet. Click an item in Menu.</td></tr>`;
         totalEl.innerText = "0.00";
         return;
     }
 
-    currentOrder.forEach((item,index) => {
+    for (let i = 0; i < currentOrder.length; i++) {
+        const item = currentOrder[i];
         const subtotal = item.price * item.qty;
-        newTotal += subtotal;
+        newTotal = newTotal + subtotal;
 
-        const noteText=item.note
+        const noteHtml = item.note
             ? `<div style="font-size: 12px; color: #555; margin-top: 3px;">Note: ${item.note}</div>`
             : "";
 
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>
+        tr.innerHTML = `<td>
                 <div>${item.name}</div>
-                ${noteText}
+                ${noteHtml}
             </td>
             <td>${item.price.toFixed(2)}</td>
             <td>
-                <button type="button" class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                <button type="button" class="qty-btn" onclick="updateQty(${i}, -1)">-</button>
                 <span>${item.qty}</span>
-                <button type="button" class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                <button type="button" class="qty-btn" onclick="updateQty(${i}, 1)">+</button>
             </td>
             <td>${subtotal.toFixed(2)}</td>
             <td>
-                <button type="button" class="remove-btn" onclick="deleteOrderItem(${index})">Remove</button>
-                <button type="button" class="note-btn" onclick="editNote(${index})">Note</button>
+                <button type="button" class="remove-btn" onclick="deleteOrderItem(${i})">Remove</button>
+                <button type="button" class="note-btn" onclick="editNote(${i})">Note</button>
             </td>
         `;
         tbody.appendChild(tr);
-    });
+    }
     totalEl.innerText = newTotal.toFixed(2);
 }
 
+
 function deleteOrderItem(index) {
-    currentOrder.splice(index,1);
+    currentOrder.splice(index, 1);
     updateBadge();
     renderOrderTable();
 }
 
-function editNote(index) {
-    const currentNote= currentOrder[index].note || "";
-    const updateNote=prompt(`Enter note for ${currentOrder[index].name}:`, currentNote);
 
-    if(updateNote!==null) {
-        currentOrder[index].note=updateNote.trim();
+function editNote(index) {
+    const currentNote = currentOrder[index].note || "";
+    const updateNote = prompt("Enter note for " + currentOrder[index].name + ":", currentNote);
+
+    if (updateNote !== null) {
+        currentOrder[index].note = updateNote.trim();
         renderOrderTable();
     }
 }
 
-function updateQty(index,delta) {
-    currentOrder[index].qty += delta;
+function updateQty(index, delta) {
+    currentOrder[index].qty = currentOrder[index].qty + delta;
 
-    if(currentOrder[index].qty <= 0 ) {
+    if (currentOrder[index].qty <= 0) {
         currentOrder.splice(index, 1);
     }
-
     updateBadge();
     renderOrderTable();
 }
 
+
 function submitOrder() {
-    if(currentOrder.length === 0) {
+    if (currentOrder.length === 0) {
         alert("Please select at least one burger first!");
         return;
     }
 
-    const total = currentOrder.reduce((sum, item) => sum + item.price * item.qty, 0);
-    
+    let total = 0;
+    for (let i = 0; i < currentOrder.length; i++) {
+        total = total + (currentOrder[i].price * currentOrder[i].qty);
+    }
 
-    document.getElementById("modal-total").innerText = total.toFixed(2);
     totalOrderCount = totalOrderCount + 1;
-    totalOrderAmount = totalOrderAmount + Number(total);
+    totalOrderAmount = totalOrderAmount + total;
     updateReports();
 
-    const info = document.getElementById("modal-order-info");
+    const info = document.getElementById("order-info");
     if (info) {
         info.innerText = "Order #" + totalOrderCount + " placed! Thank you for choosing us.";
     }
-    document.getElementById("thankyou-modal").style.display = "flex";
+
+    const modalTotal = document.getElementById("modal-total");
+    if (modalTotal) {
+        modalTotal.innerText = total.toFixed(2);
+    }
+
+    const modal = document.getElementById("thankyou-modal");
+    if (modal) {
+        modal.style.display = "flex";
+    }
 
     currentOrder = [];
     updateBadge();
@@ -180,25 +197,20 @@ function submitOrder() {
 }
 
 const addMoreBtn = document.getElementById("add-more-items-btn");
-
-if(addMoreBtn) {
-    addMoreBtn.addEventListener("click",()=>{
+if (addMoreBtn) {
+    addMoreBtn.addEventListener("click", function () {
         switchTab("menu");
     });
-}
-
-function closeThankYouModal() {
-    document.getElementById("thankyou-modal").style.display = "none";
-    switchTab("menu");
 }
 
 function updateReports() {
     const count = document.getElementById("report-order-count");
     const total = document.getElementById("report-order-total");
 
-    if(count)count.innerText=totalOrderCount;
-    if(total)total.innerText=totalOrderAmount.toFixed(2);
+    if (count) count.innerText = totalOrderCount;
+    if (total) total.innerText = totalOrderAmount.toFixed(2);
 }
+
 
 function settings() {
     const shopInput = document.getElementById("shop-name");
@@ -225,51 +237,19 @@ function settings() {
             console.log("Language changed to:", languageSelect.value);
         });
     }
-
-    settings();
 }
 
+settings();
+updateReports();
+
 function ReportForm() {
-    document.getElementById("thankyou-modal").style.display = "none";
-    switchTab("reports");
+    const modal = document.getElementById("thankyou-modal");
+    if (modal) modal.style.display = "none";
+    switchTab("reports")
 }
 
 function CloseThankYouModal() {
-    document.getElementById("thankyou-modal").style.display = "none";
-    switchTab("menu");
-}*/
-
-
-
-let currentOrder = [];
-let totalOrderCount = 0;
-let totalOrderAmount = 0;
-
-function btnLogin(){
-    let username = document.getElementById("username").value;
-    let password = document.getElementById("password").value;
-
-    console.log(username);
-    console.log(password);
-
-    if(username === "admin" && password === "admin00"){
-        window.location.assign("homepage.html");
-    }else{
-        alert("Invalid Username or Password");
-        document.getElementById("username").value = "";
-        document.getElementById("password").value = "";
-    }
+    const modal = document.getElementById("thankyou-modal");
+    if (modal) modal.style.display = "none";
+    switchTab("menu")
 }
-
-function switchTab(tab) {
-    const Menuview = document.getElementById("menu-view");
-    const Orderview = document.getElementById("orders-view");
-    const Reportsview = document.getElementById("reports-view");
-    const Settingview = document.getElementById("settings-view");
-
-    const MenuForm = document.getElementById("nav-menu");
-    const OrdersTable = document.getElementById("nav-orders");
-    const NavReports = document.getElementById("nav-reports");
-    const NavSettings = document.getElementById("nav-setings");
-}
-
