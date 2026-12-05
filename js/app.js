@@ -1,6 +1,6 @@
 let currentOrder = [];
-let reportCount = [];
-let reportTotal = [];
+let reportCount = 0;
+let reportTotal = 0;
 
 function btnLogin(){
     let username = document.getElementById("username").value;
@@ -188,8 +188,8 @@ function updateReports() {
     const count = document.getElementById("report-order-count");
     const total = document.getElementById("report-order-total");
 
-    if(count)count.innerText=reportCount;
-    if(total)total.innerText=reportTotal.toFixed(2);
+    if(count)count.innerText=Number(reportCount);
+    if(total)total.innerText=Number(reportTotal).toFixed(2);
 }
 
 function settings() {
