@@ -1,4 +1,4 @@
-let currentOrder = [];
+/*let currentOrder = [];
 let reportCount = 0;
 let reportTotal = 0;
 let totalOrderCount = 0;
@@ -237,4 +237,39 @@ function ReportForm() {
 function CloseThankYouModal() {
     document.getElementById("thankyou-modal").style.display = "none";
     switchTab("menu");
+}*/
+
+
+
+let currentOrder = [];
+let totalOrderCount = 0;
+let totalOrderAmount = 0;
+
+function btnLogin(){
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    console.log(username);
+    console.log(password);
+
+    if(username === "admin" && password === "admin00"){
+        window.location.assign("homepage.html");
+    }else{
+        alert("Invalid Username or Password");
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+    }
 }
+
+function switchTab(tab) {
+    const Menuview = document.getElementById("menu-view");
+    const Orderview = document.getElementById("orders-view");
+    const Reportsview = document.getElementById("reports-view");
+    const Settingview = document.getElementById("settings-view");
+
+    const MenuForm = document.getElementById("nav-menu");
+    const OrdersTable = document.getElementById("nav-orders");
+    const NavReports = document.getElementById("nav-reports");
+    const NavSettings = document.getElementById("nav-setings");
+}
+
