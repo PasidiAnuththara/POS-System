@@ -411,3 +411,22 @@ body {
     width: 100%;
     border-collapse: collapse;
 }
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.receipt-table th, .receipt-table td {
+    padding: 4px 0;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #receipt-area, #receipt-area * {
+        visibility: visible;
+    }
+}
