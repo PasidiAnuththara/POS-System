@@ -395,3 +395,19 @@ body {
     border-radius: 6px;
     cursor: pointer;
 }
+
+.receipt-container {
+    display: none;
+    width: 80mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    color: #000;
+}
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
