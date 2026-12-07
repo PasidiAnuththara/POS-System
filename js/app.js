@@ -1,6 +1,11 @@
 let currentOrder = [];
 let totalOrderCount = 0;
 let totalOrderAmount = 0;
+let cart = [
+    {name: "chicken burger", qty: 2, price: 850},
+    {name: "french fries", qty: 1, price: 450},
+    {name: "coca cola", qty: 2, price: 200}
+];
 
 function btnLogin() {
     let username = document.getElementById("username").value;
@@ -237,6 +242,10 @@ function settings() {
             console.log("Language changed to:", languageSelect.value);
         });
     }
+}
+
+function printReceipt() {
+    const 
 }
 
 settings();
