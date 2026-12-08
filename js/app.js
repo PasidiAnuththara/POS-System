@@ -245,7 +245,40 @@ function settings() {
 }
 
 function printReceipt() {
-    document.getElementById("")
+    document.getElementById("print").innerHTML = `
+    <div id="receipt-area" class="receipt-container">
+                <div class="text-center">
+                    <h4>SUB WAY</h4>
+                    <p>No. 123, Main Street, colombo<br>Tel:011-2345678</p>
+                    <hr>
+                </div>
+
+                <div class="receipt-details">
+                    <p><strong>Order ID:</strong> <span id="bill-no">#1001</span></p>
+                    <p><strong>Date:</strong> <span id="bill-date">2024-12-07</span></p>
+                </div>
+                <hr>
+
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th class="text-right">Price (Rs.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receipt-items">
+
+                    </tbody>
+                </table>
+                <hr>
+
+                <div class="receipt-total">
+                    <p><strong>Total:</strong> Rs. <span id="bill-total">0.00</span></p>
+                </div>
+                <hr>
+                <p class="text-center">Thank you! Come Again</p>
+            </div>`
     // const tbody = document.getElementById("receipt-items");
     // tbody.innerHTML = "";
     // let total = 0;
