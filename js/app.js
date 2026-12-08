@@ -245,7 +245,13 @@ function settings() {
 }
 
 function printReceipt() {
-    const 
+    const tbody = document.getElementById("receipt-items");
+    tbody.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        let///////////////////////////////////////////////
+    })
 }
 
 settings();
