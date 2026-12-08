@@ -245,13 +245,14 @@ function settings() {
 }
 
 function printReceipt() {
-    const tbody = document.getElementById("receipt-items");
-    tbody.innerHTML = "";
-    let total = 0;
+    document.getElementById("")
+    // const tbody = document.getElementById("receipt-items");
+    // tbody.innerHTML = "";
+    // let total = 0;
 
-    cart.forEach(item => {
-        let///////////////////////////////////////////////
-    })
+    // cart.forEach(item => {
+    //     let///////////////////////////////////////////////
+    // })
 }
 
 settings();
