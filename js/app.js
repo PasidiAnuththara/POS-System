@@ -2,9 +2,9 @@ let currentOrder = [];
 let totalOrderCount = 0;
 let totalOrderAmount = 0;
 let cart = [
-    {name: "chicken burger", qty: 2, price: 850},
-    {name: "french fries", qty: 1, price: 450},
-    {name: "coca cola", qty: 2, price: 200}
+    { name: "chicken burger", qty: 2, price: 850 },
+    { name: "french fries", qty: 1, price: 450 },
+    { name: "coca cola", qty: 2, price: 200 }
 ];
 
 function btnLogin() {
@@ -199,6 +199,8 @@ function submitOrder() {
     currentOrder = [];
     updateBadge();
     renderOrderTable();
+    // printBill()
+
 }
 
 const addMoreBtn = document.getElementById("add-more-items-btn");
@@ -206,6 +208,7 @@ if (addMoreBtn) {
     addMoreBtn.addEventListener("click", function () {
         switchTab("menu");
     });
+
 }
 
 function updateReports() {
@@ -244,49 +247,16 @@ function settings() {
     }
 }
 
-function printReceipt() {
-    document.getElementById("print").innerHTML = `
-    <div id="receipt-area" class="receipt-container">
-                <div class="text-center">
-                    <h4>SUB WAY</h4>
-                    <p>No. 123, Main Street, colombo<br>Tel:011-2345678</p>
-                    <hr>
-                </div>
+// function submitOrder() {
 
-                <div class="receipt-details">
-                    <p><strong>Order ID:</strong> <span id="bill-no">#1001</span></p>
-                    <p><strong>Date:</strong> <span id="bill-date">2024-12-07</span></p>
-                </div>
-                <hr>
+//     // const tbody = document.getElementById("receipt-items");
+//     // tbody.innerHTML = "";
+//     // let total = 0;
 
-                <table class="receipt-table">
-                    <thead>
-                        <tr>
-                            <th>Item</th>
-                            <th>Qty</th>
-                            <th class="text-right">Price (Rs.)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="receipt-items">
-
-                    </tbody>
-                </table>
-                <hr>
-
-                <div class="receipt-total">
-                    <p><strong>Total:</strong> Rs. <span id="bill-total">0.00</span></p>
-                </div>
-                <hr>
-                <p class="text-center">Thank you! Come Again</p>
-            </div>`
-    // const tbody = document.getElementById("receipt-items");
-    // tbody.innerHTML = "";
-    // let total = 0;
-
-    // cart.forEach(item => {
-    //     let///////////////////////////////////////////////
-    // })
-}
+//     // cart.forEach(item => {
+//     //     let///////////////////////////////////////////////
+//     // })
+// }
 
 settings();
 updateReports();
@@ -302,3 +272,11 @@ function CloseThankYouModal() {
     if (modal) modal.style.display = "none";
     switchTab("menu")
 }
+
+// function printBill() {
+//     let total
+//     document.getElementById("printBill").innerHTML = `
+//        `
+//     // console.log("hi");
+
+// }
