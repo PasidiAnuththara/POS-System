@@ -5,7 +5,7 @@
     font-family: Arial, sans-serif;
 }
 
-body {    
+body {
     background-color: floralwhite;
     color: #274c87;
 }
@@ -34,7 +34,7 @@ body {
     margin-bottom: 10px;
 }
 
-.login-box > p {
+.login-box>p {
     color: #64748b;
     text-align: center;
     margin-bottom: 30px;
@@ -404,8 +404,13 @@ body {
     margin: 10px auto;
 }
 
-.text-center { text-align: center; }
-.text-right { text-align: right; }
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
 
 
 #receipt-area {
@@ -423,7 +428,8 @@ body {
     border-collapse: collapse;
 }
 
-.receipt-table th, .receipt-table td {
+.receipt-table th,
+.receipt-table td {
     padding: 4px 0;
 }
 
@@ -448,7 +454,8 @@ body {
         visibility: hidden;
     }
 
-    #receipt-area, #receipt-area * {
+    #receipt-area,
+    #receipt-area * {
         visibility: visible;
     }
 

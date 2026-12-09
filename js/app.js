@@ -197,7 +197,7 @@ function fillBill(order) {
 }
 
 function printReceipt() {
-    if(!lastOrder) {
+    if (!lastOrder) {
         alert("No items to print");
         return;
     }
