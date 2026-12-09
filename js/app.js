@@ -219,11 +219,17 @@ function submitOrder() {
     totalOrderCount = totalOrderCount + 1;
     totalOrderAmount = totalOrderAmount + total;
 
-    const info = document.getElementById("order-info");
-    if (info) {
-        info.innerText = "Order #" + totalOrderCount + " placed! Thank you for choosing us.";
-    }
+    const newBill = {
+        billNo: "#" + (1000 + totalOrderCount),
+        date: new Date().toLocaleString(),
+        items: currentOrder,
+        total: total
+    };
+    lastOrder = newBill;
 
+    fillBill(newBill);
+    updateReports();
+    
     const modalTotal = document.getElementById("modal-total");
     if (modalTotal) {
         modalTotal.innerText = total.toFixed(2);
