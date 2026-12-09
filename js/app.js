@@ -238,8 +238,7 @@ function submitOrder() {
     currentOrder = [];
     updateBadge();
     renderOrderTable();
-    
-    // window.print();
+
 }
 
 const addMoreBtn = document.getElementById("add-more-items-btn");
