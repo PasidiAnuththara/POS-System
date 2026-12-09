@@ -218,7 +218,6 @@ function submitOrder() {
 
     totalOrderCount = totalOrderCount + 1;
     totalOrderAmount = totalOrderAmount + total;
-    updateReports();
 
     const info = document.getElementById("order-info");
     if (info) {
