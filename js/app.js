@@ -238,8 +238,8 @@ function submitOrder() {
     currentOrder = [];
     updateBadge();
     renderOrderTable();
-    // printBill()
-
+    
+    window.print();
 }
 
 const addMoreBtn = document.getElementById("add-more-items-btn");
