@@ -197,7 +197,12 @@ function fillBill(order) {
 }
 
 function printReceipt() {
-    
+    if(!lastOrder) {
+        alert("No items to print");
+        return;
+    }
+    fillBill(lastOrder);
+    window.print();
 }
 
 function submitOrder() {
