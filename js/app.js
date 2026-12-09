@@ -229,11 +229,6 @@ function submitOrder() {
 
     fillBill(newBill);
     updateReports();
-    
-    const modalTotal = document.getElementById("modal-total");
-    if (modalTotal) {
-        modalTotal.innerText = total.toFixed(2);
-    }
 
     const modal = document.getElementById("thankyou-modal");
     if (modal) {
