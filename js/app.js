@@ -166,6 +166,18 @@ function updateQty(index, delta) {
     renderOrderTable();
 }
 
+function fillBill(order) {
+    if (!order) {
+
+        const billNo = document.getElementById("bill-no");
+        const billDate = document.getElementById("bill-date");
+        const billTotal = document.getElementById("bill-total");
+        const receiptItems = document.getElementById("receipt-items");
+
+        
+    }
+}
+
 
 function submitOrder() {
     if (currentOrder.length === 0) {
