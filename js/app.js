@@ -239,7 +239,7 @@ function submitOrder() {
     updateBadge();
     renderOrderTable();
     
-    window.print();
+    // window.print();
 }
 
 const addMoreBtn = document.getElementById("add-more-items-btn");
