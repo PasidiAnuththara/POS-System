@@ -196,6 +196,9 @@ function fillBill(order) {
     }
 }
 
+function printReceipt() {
+    
+}
 
 function submitOrder() {
     if (currentOrder.length === 0) {
