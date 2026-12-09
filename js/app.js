@@ -183,6 +183,15 @@ function fillBill(order) {
 
             for (let i=0; i<order.items.length; i++) {
                 const item = order.items[i];
+                const itemTotal = item.price * item.qty;
+
+                receiptItems.innerHTML += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${item.qty}</td>
+                        <td class="text-right">${itemTotal.toFixed(2)}</td>
+                    </tr>
+                `;
             }
         }
     }
