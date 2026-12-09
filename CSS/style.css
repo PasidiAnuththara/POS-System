@@ -89,8 +89,6 @@ body {
     box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
 }
 
-
-/* Main Container */
 .container {
     display: flex;
     width: 95%;
@@ -101,8 +99,6 @@ body {
     box-shadow: 0 3px 10px #ccc;
 }
 
-
-/* Sidebar */
 .sidebar {
     width: 180px;
     background-color: white;
