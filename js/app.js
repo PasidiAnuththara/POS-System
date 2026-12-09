@@ -286,17 +286,6 @@ function settings() {
     }
 }
 
-// function submitOrder() {
-
-//     // const tbody = document.getElementById("receipt-items");
-//     // tbody.innerHTML = "";
-//     // let total = 0;
-
-//     // cart.forEach(item => {
-//     //     let///////////////////////////////////////////////
-//     // })
-// }
-
 settings();
 updateReports();
 
@@ -311,11 +300,3 @@ function CloseThankYouModal() {
     if (modal) modal.style.display = "none";
     switchTab("menu")
 }
-
-// function printBill() {
-//     let total
-//     document.getElementById("printBill").innerHTML = `
-//        `
-//     // console.log("hi");
-
-// }
