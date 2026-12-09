@@ -177,6 +177,14 @@ function fillBill(order) {
         if(billNo) billNo.innerText = order.billNo;
         if(billDate) billDate.innerText = order.date;
         if(billTotal) billTotal.innerText = order.total.toFixed(2);
+
+        if(receiptItems) {
+            receiptItems.innerHTML = "";
+
+            for (let i=0; i<order.items.length; i++) {
+                const item = order.items[i];
+            }
+        }
     }
 }
 
