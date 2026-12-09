@@ -1,6 +1,7 @@
 let currentOrder = [];
 let totalOrderCount = 0;
 let totalOrderAmount = 0;
+let lastConfirmedOrder = null;
 let cart = [
     { name: "chicken burger", qty: 2, price: 850 },
     { name: "french fries", qty: 1, price: 450 },
@@ -32,7 +33,7 @@ function switchTab(tab) {
     const MenuForm = document.getElementById("nav-menu");
     const OrdersTable = document.getElementById("nav-orders");
     const NavReports = document.getElementById("nav-reports");
-    const NavSettings = document.getElementById("nav-setings");
+    const NavSettings = document.getElementById("nav-settings");
 
     if (Menuview) Menuview.style.display = "none";
     if (Orderview) Orderview.style.display = "none";
