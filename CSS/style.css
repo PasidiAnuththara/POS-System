@@ -464,3 +464,14 @@ body {
         margin: 0;
     }
 }
+
+.category-title {
+    color: var(--text-heading);
+}
+
+.active-nav {
+    background-color: var(--bg-hover);
+    color: var(--accent-orange) !important;
+    font-weight: bold;
+    border-left: 3px solid var(--accent-orange);
+}
