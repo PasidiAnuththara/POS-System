@@ -174,7 +174,9 @@ function fillBill(order) {
         const billTotal = document.getElementById("bill-total");
         const receiptItems = document.getElementById("receipt-items");
 
-        
+        if(billNo) billNo.innerText = order.billNo;
+        if(billDate) billDate.innerText = order.date;
+        if(billTotal) billTotal.innerText = order.total.toFixed(2);
     }
 }
 
