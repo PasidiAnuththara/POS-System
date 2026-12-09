@@ -167,32 +167,31 @@ function updateQty(index, delta) {
 }
 
 function fillBill(order) {
-    if (!order) {
+    if (!order) return;
 
-        const billNo = document.getElementById("bill-no");
-        const billDate = document.getElementById("bill-date");
-        const billTotal = document.getElementById("bill-total");
-        const receiptItems = document.getElementById("receipt-items");
+    const billNo = document.getElementById("bill-no");
+    const billDate = document.getElementById("bill-date");
+    const billTotal = document.getElementById("bill-total");
+    const receiptItems = document.getElementById("receipt-items");
 
-        if(billNo) billNo.innerText = order.billNo;
-        if(billDate) billDate.innerText = order.date;
-        if(billTotal) billTotal.innerText = order.total.toFixed(2);
+    if (billNo) billNo.innerText = order.billNo;
+    if (billDate) billDate.innerText = order.date;
+    if (billTotal) billTotal.innerText = order.total.toFixed(2);
 
-        if(receiptItems) {
-            receiptItems.innerHTML = "";
+    if (receiptItems) {
+        receiptItems.innerHTML = "";
 
-            for (let i=0; i<order.items.length; i++) {
-                const item = order.items[i];
-                const itemTotal = item.price * item.qty;
+        for (let i = 0; i < order.items.length; i++) {
+            const item = order.items[i];
+            const itemTotal = item.price * item.qty;
 
-                receiptItems.innerHTML += `
-                    <tr>
-                        <td>${item.name}</td>
-                        <td>${item.qty}</td>
-                        <td class="text-right">${itemTotal.toFixed(2)}</td>
-                    </tr>
-                `;
-            }
+            receiptItems.innerHTML += `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.qty}</td>
+                    <td class="text-right">${itemTotal.toFixed(2)}</td>
+                </tr>
+            `;
         }
     }
 }
